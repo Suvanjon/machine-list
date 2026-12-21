@@ -1051,12 +1051,12 @@ function renderProdCapacity(){
   c2.className='seccard';
   c2.innerHTML='<div class="sc-name">Product Category</div><div class="sc-line">Category-wise product costing</div>';
   c2.addEventListener('click',function(){ capEntry='prodcap'; capFlow='category'; capCostCat=''; capCostGroup=''; renderCapTab(); showCapTab(true); });
-  wrap.appendChild(c2);
   var c3=document.createElement('div');
   c3.className='seccard';
   c3.innerHTML='<div class="sc-name">PG wise Monthly plan</div><div class="sc-line">1st year PG-wise monthly production plan</div>';
   c3.addEventListener('click',function(){ capEntry='prodcap'; capFlow='pgplan'; capCostCat=''; capCostGroup=''; renderCapTab(); showCapTab(true); });
   wrap.appendChild(c3);
+  wrap.appendChild(c2);
 }
 var PG_PLAN=[
   {name:'Switch Socket & Accessories',rows:[
