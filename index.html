@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0a1120">
+<meta name="theme-color" content="#0B1A24">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -257,7 +257,7 @@ tr.total td{background:#e9f2f3;font-weight:800;color:var(--teal);border-top:2px 
 <style id="ref-dark">
 /* ===== Reference dark theme (matches Electronics Business Plan) ===== */
 :root{
-  --bg:#0a1120;--bg-2:#0e1729;--surface:#121d33;--card:#15223b;--card-2:#1a2a47;
+  --bg:#0B1A24;--bg-2:#0F2430;--surface:#0E2230;--card:#132B3A;--card-2:#183648;
   --line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.16);
   --text:#e9eff9;--muted:#94a6c2;
   --amber:#f7b733;--amber-2:#ffd166;--sky:#4cc3f7;--green:#3ddc97;--rose:#ff7a8a;--violet:#a78bfa;
@@ -271,8 +271,8 @@ body{background:var(--bg) !important;color:var(--text) !important;font-family:"S
 /* Header — dark hero */
 .hdr{
   position:relative;overflow:hidden;background:
-    radial-gradient(900px 420px at 85% 0%,rgba(247,183,51,.20),transparent 65%),
-    radial-gradient(700px 420px at 0% 100%,rgba(76,195,247,.14),transparent 60%),
+    radial-gradient(900px 420px at 85% 0%,rgba(247,183,51,.17),transparent 65%),
+    radial-gradient(760px 440px at 0% 100%,rgba(76,195,247,.16),transparent 62%),
     linear-gradient(180deg,var(--bg-2),var(--bg)) !important;
   border-bottom:1px solid var(--line) !important;padding:24px 24px 22px !important;text-align:center
 }
@@ -391,28 +391,28 @@ td.qty{font-weight:700}
 
 /* Forms / buttons */
 .field label{color:var(--muted) !important;font-size:11px !important;letter-spacing:.12em !important;text-transform:uppercase !important;font-weight:700 !important}
-.field select,.field input,.field textarea{background:#0e1729 !important;border:1px solid var(--line-2) !important;border-radius:10px !important;color:var(--text) !important;box-shadow:none !important;padding:10px 12px !important;font-size:13.5px !important}
+.field select,.field input,.field textarea{background:#0C202C !important;border:1px solid var(--line-2) !important;border-radius:10px !important;color:var(--text) !important;box-shadow:none !important;padding:10px 12px !important;font-size:13.5px !important}
 .field select:focus,.field input:focus,.field textarea:focus{border-color:var(--amber) !important;outline:none !important;box-shadow:0 0 0 3px rgba(247,183,51,.18) !important}
-.field select option{background:#0e1729;color:var(--text)}
+.field select option{background:#0C202C;color:var(--text)}
 .btn{background:linear-gradient(135deg,var(--amber-2),var(--amber)) !important;color:#1c1302 !important;border:none !important;border-radius:12px !important;font-weight:800 !important;padding:11px 26px !important;font-size:14px !important;box-shadow:0 10px 24px -12px rgba(247,183,51,.55) !important;transition:transform .18s ease,box-shadow .18s ease !important}
 .btn:hover{transform:translateY(-2px) !important;box-shadow:0 16px 30px -12px rgba(247,183,51,.65) !important;background:linear-gradient(135deg,var(--amber-2),var(--amber)) !important}
 .btn:active{transform:none !important;box-shadow:none !important}
 
 /* Modals */
-.modal{background:rgba(5,9,18,.72) !important;backdrop-filter:blur(6px) !important}
+.modal{background:rgba(4,12,18,.74) !important;backdrop-filter:blur(6px) !important}
 .modal-box{background:linear-gradient(180deg,var(--card),var(--card-2)) !important;border:1px solid var(--line-2) !important;border-top:3px solid var(--amber) !important;border-radius:16px !important;color:var(--text) !important;box-shadow:0 30px 60px -20px rgba(0,0,0,.75) !important;padding:24px !important}
 .modal-head div{color:#fff !important;font-size:19px !important}
 .modal-head button{color:var(--muted) !important}
 .entry-msg.ok{color:var(--green) !important}
 .entry-msg.err{color:var(--rose) !important}
 #visitorModal{background:
-  radial-gradient(900px 500px at 80% 0%,rgba(247,183,51,.18),transparent 60%),
-  radial-gradient(700px 400px at 0% 100%,rgba(76,195,247,.12),transparent 60%),
-  #070c17 !important}
+  radial-gradient(900px 500px at 80% 0%,rgba(247,183,51,.16),transparent 60%),
+  radial-gradient(720px 420px at 0% 100%,rgba(76,195,247,.16),transparent 62%),
+  #06121A !important}
 #visitorModal .modal-box{background:linear-gradient(180deg,var(--card),var(--card-2)) !important;border:1px solid var(--line-2) !important;border-top:3px solid var(--amber) !important;color:var(--text) !important}
 #visitorModal .modal-head div{color:#fff !important}
 #visitorModal .field label{color:var(--muted) !important}
-#visitorModal .field input{background:#0e1729 !important;border-color:var(--line-2) !important;color:#fff !important}
+#visitorModal .field input{background:#0C202C !important;border-color:var(--line-2) !important;color:#fff !important}
 #visitorModal .btn{background:linear-gradient(135deg,var(--amber-2),var(--amber)) !important;color:#1c1302 !important}
 #visitorModal .field input::placeholder{color:#64748B}
 #visitorModal div[style*="color:var(--muted)"]{color:var(--muted) !important}
