@@ -1052,9 +1052,54 @@ function renderProdCapacity(){
   c2.innerHTML='<div class="sc-name">Product Category</div><div class="sc-line">Category-wise product costing</div>';
   c2.addEventListener('click',function(){ capEntry='prodcap'; capFlow='category'; capCostCat=''; capCostGroup=''; renderCapTab(); showCapTab(true); });
   wrap.appendChild(c2);
+  var c3=document.createElement('div');
+  c3.className='seccard';
+  c3.innerHTML='<div class="sc-name">PG wise Monthly plan</div><div class="sc-line">1st year PG-wise monthly production plan</div>';
+  c3.addEventListener('click',function(){ capEntry='prodcap'; capFlow='pgplan'; capCostCat=''; capCostGroup=''; renderCapTab(); showCapTab(true); });
+  wrap.appendChild(c3);
+}
+var PG_PLAN=[
+  {name:'Switch Socket & Accessories',rows:[
+    ['Gang (6 series)',341,300000,102300000,68],
+    ['Circuit Breaker',200,120000,24000000,16],
+    ['PVC Tape',16,400000,6400000,4],
+    ['Piano',30,120000,3600000,2],
+    ['Holder & Ceiling Rose',50,70000,3500000,2],
+    ['Plugs',25,30000,750000,0],
+    ['Mounting Box / Hole Box',25,50000,1250000,1],
+    ['Distribution Box',180,50000,9000000,6]
+  ],qty:1140000,bdt:150800000},
+  {name:'LED Lighting',rows:[
+    ['Backup LED / Emergency Light',532,60000,31920000,32],
+    ['Tube Light (10W, 20W, 40W, 65W)',464,45000,20880000,21],
+    ['Regular LED (3W\u201320W)',139,150000,20850000,21],
+    ['Higher Watt (30W, 40W, 50W, 70W)',519,10000,5190000,5],
+    ['Down LED',230,40000,9200000,9],
+    ['Flood',2160,3000,6480000,6],
+    ['Panel LED + Others',400,15000,6000000,6]
+  ],qty:323000,bdt:100520000}
+];
+function renderPGPlan(){
+  var out='';
+  PG_PLAN.forEach(function(g){
+    var body='',tq=0,tb=0,tp=0;
+    g.rows.forEach(function(r){
+      tq+=r[2]; tb+=r[3]; tp+=r[4];
+      body+='<tr><td style="text-align:left">'+esc(r[0])+'</td><td class="num">'+fmt(r[1])+'</td><td class="num">'+fmt(r[2])+'</td><td class="num">'+fmt(r[3])+'</td><td class="num">'+r[4]+'%</td></tr>';
+    });
+    out+='<div class="card"><div class="card-title">PG wise Monthly Plan in 1st Year &mdash; '+esc(g.name)+'</div>'+
+      '<div class="tbl-wrap"><table><thead><tr><th>Class Name</th><th>Avg DP (\u09F3)</th><th>Qty</th><th>BDT</th><th>% of Share</th></tr></thead>'+
+      '<tbody>'+body+'</tbody></table></div>'+
+      '<div style="text-align:center;font-weight:700;color:#00565c;margin-top:10px;padding:8px;background:#f0f7f7;border-radius:8px">GRAND TOTAL &middot; BDT '+fmt(g.bdt)+' &middot; TOTAL QTY '+fmt(g.qty)+' UNITS &middot; TOTAL REVENUE BDT '+fmt(g.bdt)+'</div></div>';
+  });
+  return out;
 }
 function renderCapTab(){
   var box=document.getElementById('capTabCards');
+  if(capFlow==='pgplan'){
+    box.innerHTML=renderPGPlan();
+    return;
+  }
   if(capFlow==='category'){
     box.innerHTML='<div class="sec-cards split34" id="catCards"></div>';
     var w=document.getElementById('catCards');
