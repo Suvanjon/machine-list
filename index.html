@@ -101,6 +101,13 @@ body{background:linear-gradient(180deg,#F0FDF4 0%,#FFFFFF 50%,#F0FDF4 100%);min-
 #viewMarket .card:nth-of-type(3n+3){background:linear-gradient(135deg,#10B981,#059669)}
 #viewCapacity .card{background:linear-gradient(135deg,#0F766E,#115E59)}
 #viewSupplier .card{background:linear-gradient(135deg,#10B981,#059669)}
+.inv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+@media(max-width:760px){.inv-grid{grid-template-columns:1fr}}
+.inv-card{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 8px 20px -12px rgba(13,40,58,.3);border-top:4px solid #14B8A6;color:#0F3D3A}
+.inv-card .ic-name{font-weight:800;color:#0F3D3A;font-size:15px;margin-bottom:8px}
+.inv-card .ic-desc{font-size:12.5px;color:#0F766E;font-weight:700;line-height:1.45;min-height:36px;margin-bottom:8px}
+.inv-card .ic-price{font-size:15px;font-weight:800;color:#0B2E2B}
+.inv-total{margin-top:14px;text-align:center;font-weight:800;color:#00565c;background:#f0f7f7;border-radius:10px;padding:10px}
 .cap-chart-wrap{background:rgba(255,255,255,.97);border-radius:14px;padding:20px 16px 14px;box-shadow:0 8px 20px -10px rgba(13,40,58,.3),inset 0 1px 0 #fff}
 .cap-chart{display:flex;align-items:flex-end;justify-content:space-around;gap:14px;height:220px;padding:18px 4px 0}
 .cap-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
@@ -364,6 +371,15 @@ tr.total td{background:#e9f2f3;font-weight:800;color:var(--teal);border-top:2px 
 <tbody id="sBody"></tbody>
 </table>
 </div>
+</div>
+</div>
+
+<div id="mInv" style="display:none">
+<button class="back-btn" id="backInv">&#8592; Back</button>
+<div class="card">
+<div class="card-title">Machine Planning &mdash; Sections &amp; Investment</div>
+<div class="inv-grid" id="invGrid"></div>
+<div class="inv-total" id="invTotal"></div>
 </div>
 </div>
 </div>
@@ -767,9 +783,36 @@ function renderHome(){
   if(putot.length) pu=putot[0].totalPower||pu;
   document.getElementById('homePUtilSub').innerHTML='<b>'+fmt(pu)+'</b> KW total power';
 }
+var machineInvOpen=false;
+function renderInvSummary(){
+  var data=[
+    {n:'Injection Molding Section', d:'25 IMM with Robot, 24 Supporting machines, 100 Mold (1st Half)', p:'$16.82L \u00B7 \u09F320.69C', c:'#14B8A6'},
+    {n:'Work Shop', d:'6 Machines', p:'$1.19L \u00B7 \u09F31.47C', c:'#2D8A84'},
+    {n:'Switch & Accessories', d:'26 Machines & Automatic MCB line', p:'$4.25L \u00B7 \u09F35.23C', c:'#C8922B'},
+    {n:'LED Lighting', d:'26 Machines Including IBM, Extruder and Power press', p:'$2.09L \u00B7 \u09F32.57C', c:'#2D8A84'},
+    {n:'LAB', d:'34 Machines', p:'$1.50L \u00B7 \u09F31.85C', c:'#C8922B'},
+    {n:'Metal Processing (2nd Year)', d:'33 Machines, 50 Mold', p:'$1.46L \u00B7 \u09F31.79C', c:'#56A29B'}
+  ];
+  var g=document.getElementById('invGrid'); if(!g) return;
+  g.innerHTML=data.map(function(x){
+    return '<div class="inv-card" style="border-top-color:'+x.c+'"><div class="ic-name">'+esc(x.n)+'</div><div class="ic-desc">'+esc(x.d)+'</div><div class="ic-price">'+x.p+'</div></div>';
+  }).join('');
+  document.getElementById('invTotal').innerHTML='Total Investment &middot; <b>$27.31L</b> &middot; <b>\u09F333.60 Cr</b>';
+}
+function showMachineInv(on){
+  document.getElementById('mSections').style.display=on?'none':'block';
+  document.getElementById('mGroups').style.display='none';
+  document.getElementById('mDetail').style.display='none';
+  document.getElementById('mInv').style.display=on?'block':'none';
+  if(on) window.scrollTo(0,0);
+}
+function openInvSummary(){
+  machineInvOpen=true; secVal=''; machineGroupLabel=''; searchVal='';
+  renderSecCards(); renderInvSummary(); showMachineInv(true); syncHash();
+}
 function renderSecCards(){
   var el=document.getElementById('secCards');
-  var html='';
+  var html='<div class="seccard'+(machineInvOpen?' active':'')+'" id="invSummaryCard"><div class="sc-name">Sections &amp; Investment</div><div class="sc-line">Machine planning &middot; <b>6</b> sections</div><div class="sc-line">$27.31L / \u09F333.60 Cr</div></div>';
   SECS.forEach(function(s){
     var st=sectionStats(s);
     html+='<div class="seccard'+(secVal===s?' active':'')+'" data-sec="'+esc(s)+'"><div class="sc-name">'+esc(secLabel(s))+'</div><div class="sc-line"><b>'+st.count+'</b> size &middot; <b>'+fmt(st.qty)+'</b> sets</div><div class="sc-line">'+money(st.usd)+' / '+taka(st.usd)+'</div></div>';
@@ -777,6 +820,8 @@ function renderSecCards(){
   el.innerHTML=html;
   el.querySelectorAll('.seccard').forEach(function(c){
     c.addEventListener('click',function(){
+      if(this.id==='invSummaryCard'){ openInvSummary(); return; }
+      machineInvOpen=false;
       secVal=this.getAttribute('data-sec')||'';
       searchVal=''; document.getElementById('searchBox').value='';
       machineGroupLabel='';
@@ -813,19 +858,22 @@ function showMachineGroups(on){
   document.getElementById('mSections').style.display = on?'none':'block';
   document.getElementById('mGroups').style.display = on?'block':'none';
   document.getElementById('mDetail').style.display = 'none';
+  document.getElementById('mInv').style.display = 'none';
   window.scrollTo(0,0);
 }
 function showMachineDetail(on){
   document.getElementById('mSections').style.display = on?'none':'block';
   document.getElementById('mGroups').style.display = 'none';
   document.getElementById('mDetail').style.display = on?'block':'none';
+  document.getElementById('mInv').style.display = 'none';
   window.scrollTo(0,0);
 }
 var currentView='home';
 function syncHash(){
   var h='';
   if(currentView==='machine'){
-    h='machine'+(secVal?('/'+encodeURIComponent(secVal)):'');
+    if(machineInvOpen){ h='machine/sections-investment'; }
+    else h='machine'+(secVal?('/'+encodeURIComponent(secVal)):'');
     if(machineGroupLabel) h+='/'+encodeURIComponent(machineGroupLabel);
   }
   else if(currentView==='land') h='land';
@@ -1348,7 +1396,9 @@ function restoreView(){
   else if(h==='market'){ show('market'); }
   else if(h==='capacity' || h.indexOf('capacity/')===0){ show('capacity'); restoreCapacityHash(rawHash); syncHash(); }
   else if(h==='supplier'){ show('supplier'); }
+  else if(h==='machine/sections-investment'){ openInvSummary(); }
   else if(h.indexOf('machine/')===0){
+    machineInvOpen=false;
     var parts=h.slice(8).split('/');
     var s=parts[0], g=parts[1]||'';
     if(SECS.indexOf(s)!==-1){
@@ -1370,7 +1420,7 @@ function restoreView(){
       }
     }else{ show('machine'); showMachineDetail(false); }
   }
-  else if(h==='machine'){ show('machine'); showMachineDetail(false); }
+  else if(h==='machine'){ machineInvOpen=false; renderSecCards(); show('machine'); showMachineDetail(false); }
   else { show('home'); }
 }
 
@@ -1385,20 +1435,24 @@ document.querySelectorAll('#mTable th[data-col]').forEach(function(th){
 document.getElementById('searchBox').addEventListener('input',function(){ searchVal=this.value.trim().toLowerCase(); renderMachines(); });
 document.getElementById('projFilter').addEventListener('change',renderLand);
 
-document.getElementById('goMachine').addEventListener('click',function(){ show('machine'); showMachineDetail(false); });
+document.getElementById('goMachine').addEventListener('click',function(){ machineInvOpen=false; secVal=''; machineGroupLabel=''; renderSecCards(); show('machine'); showMachineDetail(false); });
 document.getElementById('goLand').addEventListener('click',function(){ show('land'); renderLand(); });
 document.getElementById('goPower').addEventListener('click',function(){ show('power'); renderPower(); });
 document.getElementById('goPUtil').addEventListener('click',function(){ show('putil'); renderPowerUtil(); });
 document.getElementById('goProdCap').addEventListener('click',function(){ show('prodcap'); });
 document.getElementById('backMachine').addEventListener('click',function(){ show('home'); });
+document.getElementById('backInv').addEventListener('click',function(){
+  machineInvOpen=false; secVal=''; machineGroupLabel='';
+  renderSecCards(); showMachineDetail(false); syncHash();
+});
 document.getElementById('backSections').addEventListener('click',function(){
-  machineGroupLabel='';
+  machineInvOpen=false; machineGroupLabel='';
   if(MACHINE_GROUPS[secVal]){ renderGroupCards(); showMachineGroups(true); }
   else { secVal=''; renderSecCards(); showMachineDetail(false); }
   syncHash();
 });
 document.getElementById('backGroups').addEventListener('click',function(){
-  secVal=''; machineGroupLabel='';
+  machineInvOpen=false; secVal=''; machineGroupLabel='';
   renderSecCards(); showMachineDetail(false); syncHash();
 });
 document.getElementById('backLand').addEventListener('click',function(){ show('home'); });
