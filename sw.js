@@ -1,8 +1,10 @@
-/* Machine List — service worker
-   - app shell: cache-first (fast, works offline)
-   - Google Sheets CSV data: network-first (fresh), falls back to cache offline
+/* Machine List - service worker
+   - page / app shell navigations: network-first (always fresh), cache fallback offline
+   - data.js: network-first (fresh), cache fallback offline
+   - static assets (icons, manifest): cache-first
+   - external CSV data: network-first, cache fallback
 */
-const CACHE = "machine-list-v1";
+const CACHE = "machine-list-v3";
 const SHELL = [
   "./",
   "./index.html",
@@ -26,6 +28,18 @@ self.addEventListener("activate", (e) => {
   );
 });
 
+function networkFirst(req, fallbackUrl) {
+  return fetch(req, { cache: "no-store" })
+    .then((res) => {
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+      }
+      return res;
+    })
+    .catch(() => caches.match(req).then((hit) => hit || (fallbackUrl ? caches.match(fallbackUrl) : undefined)));
+}
+
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
@@ -34,19 +48,17 @@ self.addEventListener("fetch", (e) => {
 
   // Google Sheets / external data -> network first, cache fallback
   if (url.origin !== location.origin) {
-    e.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-          return res;
-        })
-        .catch(() => caches.match(req))
-    );
+    e.respondWith(networkFirst(req));
     return;
   }
 
-  // same-origin assets -> cache first
+  // Navigations / index.html / data.js -> network first so updates and refresh work immediately
+  if (req.mode === "navigate" || url.pathname === "/" || /\/index\.html$/.test(url.pathname) || /\/data\.js$/.test(url.pathname)) {
+    e.respondWith(networkFirst(req, "./index.html"));
+    return;
+  }
+
+  // other same-origin assets (icons, manifest) -> cache first
   e.respondWith(
     caches.match(req).then((hit) => {
       if (hit) return hit;

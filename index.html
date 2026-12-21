@@ -1842,7 +1842,15 @@ window.addEventListener('unload', visitorLogOut);
 (function(){
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function(){
-      navigator.serviceWorker.register('sw.js').catch(function(){});
+      navigator.serviceWorker.register('sw.js').then(function(reg){ try{ reg.update(); }catch(e){} }).catch(function(){});
+    });
+    var _swReloaded=false;
+    try{ _swReloaded=sessionStorage.getItem('swReloaded')==='1'; }catch(e){}
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if(_swReloaded) return;
+      try{ sessionStorage.setItem('swReloaded','1'); }catch(e){}
+      _swReloaded=true;
+      window.location.reload();
     });
   }
   var deferred = null;
