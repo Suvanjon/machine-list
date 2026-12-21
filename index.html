@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0D9488">
+<meta name="theme-color" content="#0A0A0A">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -253,6 +253,145 @@ tr.total td{background:#e9f2f3;font-weight:800;color:var(--teal);border-top:2px 
 .tbl-wrap tbody tr:nth-child(n+11){animation-delay:.4s}
 .foot{animation:fadeUp .6s .3s cubic-bezier(.2,.7,.3,1) backwards}
 
+</style>
+<style id="modern-minimal">
+/* ===== Modern minimal theme overrides ===== */
+:root{--teal:#0F766E;--muted:#6B7280;--ink:#0B0D0E;--line:#E7E7E3;--soft:#F5F5F2;--card:#FFFFFF;--black:#0A0A0A}
+html{scroll-behavior:smooth}
+body{background:#F4F4F1 !important;color:var(--ink) !important;font-family:'Inter','Segoe UI',-apple-system,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 56px}
+
+/* Header — dark minimal band */
+.hdr{background:#0A0A0A !important;padding:24px 18px 22px !important;text-align:center;border-bottom:1px solid #1C1C1C;position:relative}
+.hdr-tag{color:#8FA3A0 !important;font-size:11px !important;letter-spacing:.24em !important;margin-bottom:10px !important}
+.hdr-text{background:none !important;-webkit-text-fill-color:#FFFFFF !important;color:#FFFFFF !important;font-size:25px !important;font-weight:800 !important;letter-spacing:-.01em !important;animation:none !important;line-height:1.2 !important}
+.hdr-sub{color:#9CA3AF !important;font-size:13px !important;margin-top:6px !important}
+.hdr, .hdr-tag, .hdr-text, .hdr-sub{animation:none !important}
+
+/* Back button */
+.back-btn{background:#FFFFFF !important;color:#0B0D0E !important;border:1px solid var(--line) !important;border-radius:10px !important;padding:8px 16px !important;font-size:12.5px !important;font-weight:700 !important;box-shadow:none !important;margin:14px 0 14px !important;transition:background .18s,color .18s,border-color .18s !important}
+.back-btn:hover{background:#0A0A0A !important;color:#FFFFFF !important;border-color:#0A0A0A !important;transform:none !important;box-shadow:none !important}
+
+/* Cards — clean white surfaces */
+.card, #viewMachine .card, #viewLand .card, #viewPower .card, #viewPUtil .card, #viewProdCap .card, #viewMarket .card:nth-of-type(3n+1), #viewMarket .card:nth-of-type(3n+2), #viewMarket .card:nth-of-type(3n+3), #viewCapacity .card, #viewSupplier .card{
+  background:#FFFFFF !important;color:var(--ink) !important;border:1px solid var(--line) !important;border-radius:16px !important;padding:20px !important;margin-bottom:16px !important;
+  box-shadow:0 1px 2px rgba(10,10,10,.04),0 8px 24px -18px rgba(10,10,10,.25) !important;transition:box-shadow .2s ease,border-color .2s ease !important
+}
+.card:hover{transform:none !important;box-shadow:0 1px 2px rgba(10,10,10,.05),0 12px 28px -18px rgba(10,10,10,.3) !important;border-color:#DCDCD6 !important}
+.card:before,.card:after{display:none !important}
+.card-title{color:#0A0A0A !important;font-size:17px !important;font-weight:800 !important;letter-spacing:-.01em !important;border-bottom:1px solid var(--line) !important;padding-bottom:12px !important;margin-bottom:14px !important;text-shadow:none !important}
+.card-title::after{background:#0A0A0A !important;width:34px !important;height:3px !important;bottom:-2px !important;left:0 !important}
+.card .field label{color:#6B7280 !important}
+.card .no-data{color:#9CA3AF !important}
+
+/* Home page cards — black minimal tiles */
+.home-cards{max-width:760px !important;gap:12px !important;margin-top:6px !important}
+.homecard,.hc-a,.hc-b,.hc-c,.hc-d,.hc-e,.hc-f{
+  background:#0A0A0A !important;color:#FFFFFF !important;border:1px solid #1E1E1E !important;border-radius:14px !important;height:112px !important;padding:12px 14px !important;
+  box-shadow:0 10px 26px -18px rgba(0,0,0,.55) !important;justify-content:center !important;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease !important
+}
+.homecard:hover{transform:translateY(-3px) !important;border-color:#0F766E !important;box-shadow:0 16px 32px -18px rgba(0,0,0,.6) !important}
+.homecard:before,.homecard:after{display:none !important}
+.hc-icon{background:#151515 !important;border:1px solid #262626 !important;border-radius:9px !important;width:28px !important;height:28px !important;font-size:14px !important;margin-bottom:7px !important;box-shadow:none !important;backdrop-filter:none !important}
+.hc-title{font-size:13.5px !important;color:#FFFFFF !important;text-shadow:none !important;font-weight:700 !important;margin-bottom:3px !important;letter-spacing:0 !important;line-height:1.25 !important}
+.hc-sub{font-size:10.5px !important;color:#A3A3A3 !important;line-height:1.35 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-sub b{color:#FFFFFF !important}
+.hc-go{font-size:8.5px !important;color:#5EEAD4 !important;letter-spacing:.12em !important;opacity:1 !important;margin-top:5px !important}
+
+/* Section / sub cards — white hover tiles, black active */
+.seccard,.seccard:nth-child(5n+1),.seccard:nth-child(5n+2),.seccard:nth-child(5n+3),.seccard:nth-child(5n+4),.seccard:nth-child(5n){
+  background:#FFFFFF !important;color:#0B0D0E !important;border:1px solid var(--line) !important;border-radius:14px !important;padding:16px 18px !important;min-height:86px !important;
+  box-shadow:0 1px 2px rgba(10,10,10,.03) !important;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease !important
+}
+.seccard:hover{transform:translateY(-3px) !important;border-color:#0A0A0A !important;box-shadow:0 12px 24px -18px rgba(0,0,0,.35) !important;background:#FFFFFF !important}
+.seccard:before,.seccard:after{display:none !important}
+.seccard .sc-name{color:#0A0A0A !important;font-size:14.5px !important;font-weight:700 !important;text-shadow:none !important;margin-bottom:6px !important;letter-spacing:-.005em !important}
+.seccard .sc-line{color:#6B7280 !important;font-size:12px !important;line-height:1.45 !important}
+.seccard .sc-line b{color:#0A0A0A !important}
+.seccard.active{background:#0A0A0A !important;border-color:#0A0A0A !important;box-shadow:0 12px 24px -16px rgba(0,0,0,.5) !important}
+.seccard.active .sc-name,.seccard.active .sc-line,.seccard.active .sc-line b{color:#FFFFFF !important}
+.seccard.active .sc-line{color:#A3A3A3 !important}
+
+/* Stats / KPI cards — black tiles */
+.stat,.stat.a,.stat.b,.stat.c,.stat.d,.stat.edit,.stat.edit2{
+  background:#0A0A0A !important;color:#FFFFFF !important;border:1px solid #1E1E1E !important;border-radius:14px !important;padding:15px 18px !important;min-width:150px !important;
+  box-shadow:0 10px 24px -18px rgba(0,0,0,.5) !important;font-weight:600 !important;font-size:12px !important;transition:transform .18s ease,border-color .18s ease !important
+}
+.stat:hover,.stat.edit:hover,.stat.edit2:hover{transform:translateY(-2px) !important;border-color:#0F766E !important;box-shadow:0 14px 28px -18px rgba(0,0,0,.55) !important;opacity:1 !important}
+.stat:before,.stat:after{display:none !important}
+.stat .num{font-size:24px !important;font-weight:800 !important;text-shadow:none !important;letter-spacing:-.02em !important;margin-bottom:3px !important}
+.stat .sub{display:block !important;font-size:12px !important;font-weight:500 !important;opacity:.72 !important;line-height:1.4 !important;margin-top:4px !important;text-shadow:none !important}
+.stats{gap:12px !important;margin:0 0 16px !important}
+
+/* Tables */
+.tbl-wrap{border:1px solid var(--line) !important;border-radius:12px !important;background:#FFFFFF !important;box-shadow:none !important}
+table{font-size:13px !important}
+th{background:#FAFAF8 !important;color:#374151 !important;font-weight:700 !important;font-size:11px !important;letter-spacing:.06em !important;text-transform:uppercase !important;padding:11px 12px !important;border-bottom:1px solid var(--line) !important;box-shadow:none !important}
+th:hover{background:#F1F1ED !important}
+td{padding:10px 12px !important;border-bottom:1px solid #F0F0ED !important;color:#1F2937 !important;font-size:13px !important}
+tbody tr:nth-child(even) td{background:#FCFCFA !important}
+tr:hover td{background:#F7F7F4 !important}
+tr.total td{background:#F0F7F6 !important;color:#0F766E !important;font-weight:800 !important;border-top:1px solid #D8E6E3 !important}
+.proj{background:#F7FAF9 !important;color:#0F766E !important}
+td.num{font-variant-numeric:tabular-nums}
+td.qty,td.sl{color:#0F766E !important}
+.mail{color:#0F766E !important}
+#viewCapacity table th,#viewCapacity table td{border:1px solid #ECECE8 !important}
+#viewCapacity th{background:#FAFAF8 !important;color:#374151 !important}
+
+/* Forms / buttons / inputs */
+.field label{color:#6B7280 !important;font-size:11px !important;letter-spacing:.08em !important}
+.field select,.field input,.field textarea{border:1px solid #DDDDD8 !important;border-radius:10px !important;background:#FFFFFF !important;box-shadow:none !important;padding:9px 12px !important;font-size:13.5px !important}
+.field select:focus,.field input:focus,.field textarea:focus{border-color:#0A0A0A !important;box-shadow:0 0 0 3px rgba(10,10,10,.08) !important}
+.btn{background:#0A0A0A !important;color:#FFFFFF !important;border-radius:10px !important;box-shadow:none !important;font-weight:700 !important;padding:11px 24px !important;font-size:14px !important}
+.btn:hover{transform:translateY(-1px) !important;background:#1A1A1A !important;box-shadow:0 10px 20px -12px rgba(0,0,0,.5) !important}
+.btn:active{transform:none !important;box-shadow:none !important}
+
+/* Modals */
+.modal{background:rgba(10,10,10,.55) !important;backdrop-filter:blur(4px) !important}
+.modal-box{border-radius:18px !important;border:1px solid var(--line) !important;border-top:none !important;box-shadow:0 30px 60px -20px rgba(0,0,0,.45) !important;padding:24px !important}
+.modal-head div{color:#0A0A0A !important;font-size:18px !important}
+#visitorModal{background:radial-gradient(900px 500px at 50% 0%,#1C1C1C 0%,#0A0A0A 55%,#050505 100%) !important}
+#visitorModal .modal-box{background:#111111 !important;border-color:#222222 !important;color:#F5F5F5 !important}
+#visitorModal .modal-head div{color:#FFFFFF !important}
+#visitorModal .field label{color:#9CA3AF !important}
+#visitorModal .field input{background:#0A0A0A !important;border-color:#2A2A2A !important;color:#FFFFFF !important}
+#visitorModal .btn{background:#FFFFFF !important;color:#0A0A0A !important}
+#visitorModal .field input::placeholder{color:#6B7280}
+#visitorModal div[style*="color:var(--muted)"]{color:#9CA3AF !important}
+
+/* Capacity charts & inner tiles */
+.cap-chart-wrap{background:#FAFAF8 !important;border:1px solid var(--line) !important;border-radius:12px !important;box-shadow:none !important;padding:18px 16px 12px !important}
+.cap-bar{border-radius:6px 6px 0 0 !important;box-shadow:none !important}
+.cap-bar span{color:#0A0A0A !important}
+.cap-bar-label{color:#374151 !important}
+.inner-card{background:#FAFAF8 !important;border:1px solid var(--line) !important;border-radius:12px !important;box-shadow:none !important}
+.inner-card .ic-title{color:#0A0A0A !important}
+.inner-card .ic-title:before{background:#0A0A0A !important}
+.inv-grid{gap:12px !important}
+.inv-card{background:#FAFAF8 !important;border:1px solid var(--line);border-top-width:3px;border-radius:12px !important;box-shadow:none !important;padding:16px !important}
+.inv-card .ic-name{color:#0A0A0A !important;font-size:14px !important}
+.inv-card .ic-desc{color:#6B7280 !important;font-weight:500 !important;font-size:12px !important}
+.inv-card .ic-price{color:#0A0A0A !important;font-size:14.5px !important}
+.inv-total{background:#F0F7F6 !important;color:#0F766E !important;border:1px solid #D8E6E3 !important;border-radius:10px !important}
+#finProg > div > div:nth-child(2), #finRev > div > div:nth-child(2){background:#EFEFEA !important}
+.draw-links a{border:1px solid var(--line) !important;border-radius:10px !important;color:#0A0A0A !important;box-shadow:none !important;background:#FFFFFF !important;padding:10px 12px !important;font-weight:600 !important}
+.draw-links a:hover{background:#0A0A0A !important;color:#FFFFFF !important;transform:translateY(-1px) !important;box-shadow:none !important}
+.sec-badge{background:#0A0A0A !important;box-shadow:none !important}
+.quote,.quote-top{color:#6B7280 !important}
+.prod{filter:drop-shadow(0 6px 10px rgba(10,10,10,.12)) !important}
+.prod:hover{filter:drop-shadow(0 10px 14px rgba(10,10,10,.18)) !important}
+
+/* Simpler motion */
+.homecard,.card,.seccard,.stat{animation:fadeUp .35s ease backwards !important}
+#viewHome,#viewMachine,#viewLand,#viewPower,#viewPUtil,#viewProdCap,#viewMarket,#viewCapacity,#viewSupplier,#viewFinance{animation:fadeUp .3s ease backwards !important}
+.seccard:after,.homecard:after,.card:after{animation:none !important}
+@media(max-width:760px){
+  .home-cards{grid-template-columns:repeat(2,1fr) !important}
+  .hdr-text{font-size:20px !important}
+  .sec-cards.quad .seccard,.sec-cards.gc .seccard{flex:0 0 calc((100% - 12px)/2) !important}
+  .card{padding:15px !important}
+}
 </style>
 </head>
 <body class="locked">
