@@ -1044,7 +1044,7 @@ function renderProdCapacity(){
   wrap.innerHTML='';
   var c1=document.createElement('div');
   c1.className='seccard';
-  c1.innerHTML='<div class="sc-name">Production Capacity</div><div class="sc-line">Capacity dashboard &amp; year-wise plan</div>';
+  c1.innerHTML='<div class="sc-name">Production Capacity Roadmap</div><div class="sc-line">Capacity dashboard &amp; year-wise plan</div>';
   c1.addEventListener('click',function(){ capEntry='prodcap'; capFlow='capacity'; capCostCat=''; capCostGroup=''; renderCapTab(); showCapTab(true); });
   wrap.appendChild(c1);
   var c2=document.createElement('div');
@@ -1271,9 +1271,9 @@ function renderCapacityDashboard(){
           '<tr><td></td><td style="text-align:left">LED Lighting</td><td class="num">'+y.led+'</td><td>'+esc(y.unit)+'</td><td class="num"></td></tr>'+
           '<tr class="total"><td>'+esc(y.year)+'</td><td>Total</td><td class="num">'+(y.ea+y.led)+'</td><td>'+esc(y.unit)+'</td><td class="num">'+fmt(y.capacity)+'</td></tr>';
   });
-  return '<div class="card"><div class="card-title">Production Capacity &mdash; Annual Plan (\u09F3 Crore)</div>'+
+  return '<div class="card"><div class="card-title">Production Capacity Roadmap &mdash; Annual Plan (\u09F3 Crore)</div>'+
     '<div class="cap-chart-wrap"><div class="cap-chart">'+chart+'</div></div></div>'+
-    '<div class="card"><div class="card-title">Production Capacity &mdash; Year-wise</div>'+
+    '<div class="card"><div class="card-title">Production Capacity Roadmap &mdash; Year-wise</div>'+
     '<div class="tbl-wrap"><table><thead><tr><th>Year</th><th>Class Name</th><th>No. Of Category</th><th>Unit</th><th>Annual Capacity (Crore)</th></tr></thead>'+
     '<tbody>'+body+'</tbody></table></div></div>';
 }
