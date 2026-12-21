@@ -299,7 +299,7 @@ tr.total td{background:#e9f2f3;font-weight:800;color:var(--teal);border-top:2px 
 <div class="homecard hc-f" id="goFinance">
 <div class="hc-icon">&#128176;</div>
 <div class="hc-title">Financial Impact</div>
-<div class="hc-sub">Income statement, break-even &amp; ROI</div>
+<div class="hc-sub">Income statement, investment &amp; ROI</div>
 <div class="hc-go">Open &rarr;</div>
 </div>
 </div>
@@ -579,6 +579,24 @@ tr.total td{background:#e9f2f3;font-weight:800;color:var(--teal);border-top:2px 
 <div class="card">
 <div class="card-title">Revenue-to-Profit Progression</div>
 <div id="finProg"></div>
+</div>
+<div class="card">
+<div class="card-title">Investment, Revenue &amp; Returns</div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Investment</th><th>Amount (BDT)</th><th>Amount (USD)</th></tr></thead>
+<tbody id="finInv"></tbody>
+</table>
+</div>
+<div class="card-title" style="font-size:16px;margin-top:18px">Revenue Projection (capacity)</div>
+<div id="finRev"></div>
+<div class="card-title" style="font-size:16px;margin-top:18px">Key Ratios (indicative)</div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Ratio</th><th>Value</th></tr></thead>
+<tbody id="finRatio"></tbody>
+</table>
+</div>
 </div>
 <div class="card">
 <div class="card-title">Break-even &amp; Return</div>
@@ -1100,6 +1118,20 @@ function renderFinance(){
   document.getElementById('finProg').innerHTML=prog.map(function(p){
     var w=Math.max(2,Math.round(p[1]/max*100));
     return '<div style="display:flex;align-items:center;gap:10px;margin:8px 0"><div style="width:200px;font-size:12.5px;font-weight:700">'+esc(p[0])+'</div><div style="flex:1;background:rgba(255,255,255,.25);border-radius:8px;height:20px;overflow:hidden"><div style="width:'+w+'%;height:100%;background:'+p[2]+';border-radius:8px"></div></div><div style="width:70px;text-align:right;font-size:12.5px;font-weight:800">'+fmt(p[1])+'</div></div>';
+  }).join('');
+  var inv=[['1st Year Investment','\u09F331.81 Cr','$25.85 L'],['2nd Year Investment','\u09F33.79 Cr','$3.09 L'],['Total Investment','\u09F335.60 Cr','$28.94 L']];
+  document.getElementById('finInv').innerHTML=inv.map(function(r,i){
+    return '<tr'+(i===2?' class="total"':'')+'><td style="text-align:left">'+esc(r[0])+'</td><td class="num">'+esc(r[1])+'</td><td class="num">'+esc(r[2])+'</td></tr>';
+  }).join('');
+  var rev=[['Year 1',240,'#0F766E'],['Year 2',300,'#0D9488'],['Year 3',350,'#F59E0B']];
+  var rmax=350;
+  document.getElementById('finRev').innerHTML=rev.map(function(p){
+    var w=Math.max(2,Math.round(p[1]/rmax*100));
+    return '<div style="display:flex;align-items:center;gap:10px;margin:8px 0"><div style="width:200px;font-size:12.5px;font-weight:700">'+esc(p[0])+'</div><div style="flex:1;background:rgba(255,255,255,.25);border-radius:8px;height:20px;overflow:hidden"><div style="width:'+w+'%;height:100%;background:'+p[2]+';border-radius:8px"></div></div><div style="width:90px;text-align:right;font-size:12.5px;font-weight:800">\u09F3'+fmt(p[1])+' Cr</div></div>';
+  }).join('');
+  var ratios=[['Gross margin','28\u201332%'],['EBITDA margin','18\u201322%'],['ROI (4-yr)','~25%']];
+  document.getElementById('finRatio').innerHTML=ratios.map(function(r){
+    return '<tr><td style="text-align:left">'+esc(r[0])+'</td><td class="num">'+esc(r[1])+'</td></tr>';
   }).join('');
   var kpi=[['Net Contribution Margin','36%','71,100 of NTL'],['Break Even Point','72,068','36.5% of NTL'],['Fixed / Operating Cost','25,944','Depreciation: 7,110'],['Return on Investment','4.17','Capital: 356,000*']];
   document.getElementById('finKpi').innerHTML=kpi.map(function(k){
