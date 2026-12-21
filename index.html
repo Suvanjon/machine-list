@@ -1249,66 +1249,32 @@ function showCostTab(on){
   if(on) window.scrollTo(0,0);
   syncHash();
 }
+var CAP_PLAN=[
+  {year:'1st Year',ea:8,led:7,unit:'Crore',capacity:300},
+  {year:'2nd Year',ea:10,led:8,unit:'Crore',capacity:350},
+  {year:'3rd Year',ea:12,led:8,unit:'Crore',capacity:400}
+];
 function renderCapacityDashboard(){
-  if(!PCAP.length){
-    return '<div class="card"><div class="card-title">Production Capacity</div>'+
-      '<div style="text-align:center;color:#94A3B8;padding:26px">No data</div></div>';
-  }
-  var cats=capCats();
-  var colors=['#14B8A6','#F59E0B','#3B82F6','#EF4444','#8B5CF6'];
-  var tot={f1:0,f2:0,unit:''};
-  PCAP.forEach(function(y){
-    (y.rows||[]).forEach(function(x){
-      if(x.isTotal) return;
-      var a=parseFloat(x.f1)||0, b=parseFloat(x.f2)||0;
-      tot.f1+=a; tot.f2+=b; tot.unit=x.unit||tot.unit;
-    });
-  });
-
+  var colors=['#14B8A6','#2D8A84','#F59E0B'];
   var max=0;
-  PCAP.forEach(function(y){
-    (y.rows||[]).forEach(function(x){
-      if(x.isTotal) return;
-      var v=(parseFloat(x.f1)||0)+(parseFloat(x.f2)||0);
-      if(v>max) max=v;
-    });
-  });
+  CAP_PLAN.forEach(function(y){ if(y.capacity>max) max=y.capacity; });
   if(max<=0) max=1;
   var chart='';
-  PCAP.forEach(function(y){
-    chart+='<div class="cap-col"><div class="cap-bars">';
-    cats.forEach(function(c,i){
-      var v=0;
-      (y.rows||[]).forEach(function(x){ if(!x.isTotal && x.cls===c) v=(parseFloat(x.f1)||0)+(parseFloat(x.f2)||0); });
-      chart+='<div class="cap-bar" style="height:'+Math.round(v/max*100)+'%;background:'+colors[i%colors.length]+'">'+(v?'<span>'+fmt(v)+'</span>':'')+'</div>';
-    });
-    chart+='</div><div class="cap-bar-label">'+esc(y.year)+'</div></div>';
+  CAP_PLAN.forEach(function(y,i){
+    chart+='<div class="cap-col"><div class="cap-bars">'+
+      '<div class="cap-bar" style="height:'+Math.round(y.capacity/max*100)+'%;background:'+colors[i%colors.length]+';width:56px"><span>\u09F3'+fmt(y.capacity)+' Cr</span></div>'+
+      '</div><div class="cap-bar-label">'+esc(y.year)+'</div></div>';
   });
-  var legend='';
-  cats.forEach(function(c,i){ legend+='<div><i style="background:'+colors[i%colors.length]+'"></i>'+esc(capLabel(c))+'</div>'; });
-
   var body='';
-  PCAP.forEach(function(y){
-    var y1=0, y2=0;
-    (y.rows||[]).forEach(function(x){
-      if(x.isTotal) return;
-      var a=parseFloat(x.f1)||0, b=parseFloat(x.f2)||0; y1+=a; y2+=b;
-      body+='<tr>'+
-        '<td>'+esc(y.year)+'</td>'+
-        '<td>'+esc(capLabel(x.cls))+'</td>'+
-        '<td>'+esc(x.cat)+'</td>'+
-        '<td>'+esc(x.unit)+'</td>'+
-        '<td class="num">'+fmt(a)+'</td>'+
-        '<td class="num">'+fmt(b)+'</td>'+
-      '</tr>';
-    });
-    body+='<tr class="total"><td></td><td>Subtotal</td><td></td><td>'+esc(tot.unit)+'</td>'+
-      '<td class="num">'+fmt(y1)+'</td><td class="num">'+fmt(y2)+'</td></tr>';
+  CAP_PLAN.forEach(function(y){
+    body+='<tr><td>'+esc(y.year)+'</td><td style="text-align:left">Electrical Accessories</td><td class="num">'+y.ea+'</td><td>'+esc(y.unit)+'</td><td class="num"></td></tr>'+
+          '<tr><td></td><td style="text-align:left">LED Lighting</td><td class="num">'+y.led+'</td><td>'+esc(y.unit)+'</td><td class="num"></td></tr>'+
+          '<tr class="total"><td>'+esc(y.year)+'</td><td>Total</td><td class="num">'+(y.ea+y.led)+'</td><td>'+esc(y.unit)+'</td><td class="num">'+fmt(y.capacity)+'</td></tr>';
   });
-
-  return '<div class="card"><div class="card-title">Production Capacity &mdash; Year-wise</div>'+
-    '<div class="tbl-wrap"><table>'+
-    '<thead><tr><th>Year</th><th>Class Name</th><th>No. Of Category</th><th>Unit</th><th>Capacity for 1st half</th><th>Capacity for 2nd half</th></tr></thead>'+
+  return '<div class="card"><div class="card-title">Production Capacity &mdash; Annual Plan (\u09F3 Crore)</div>'+
+    '<div class="cap-chart-wrap"><div class="cap-chart">'+chart+'</div></div></div>'+
+    '<div class="card"><div class="card-title">Production Capacity &mdash; Year-wise</div>'+
+    '<div class="tbl-wrap"><table><thead><tr><th>Year</th><th>Class Name</th><th>No. Of Category</th><th>Unit</th><th>Annual Capacity (Crore)</th></tr></thead>'+
     '<tbody>'+body+'</tbody></table></div></div>';
 }
 function showCapTab(on){
