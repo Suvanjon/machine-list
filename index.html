@@ -446,7 +446,25 @@ tr.total td{background:#e9f2f3;font-weight:800;color:var(--teal);border-top:2px 
 <button class="back-btn" id="backPUtil">&#8592; Back</button>
 <div class="stats" id="puStats"></div>
 <div class="card">
-<div class="card-title">Power &amp; Utility Planning</div>
+<div class="card-title">Largest Consumers &mdash; Ground Floor</div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Consumer</th><th>Connected Load (kW)</th></tr></thead>
+<tbody id="puConsumers"></tbody>
+</table>
+</div>
+</div>
+<div class="card">
+<div class="card-title">Connected Load by Floor</div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Floor</th><th>Connected Load</th><th>Units</th><th>Share of Load</th></tr></thead>
+<tbody id="puFloors"></tbody>
+</table>
+</div>
+</div>
+<div class="card">
+<div class="card-title">Equipment-wise Power Details</div>
 <div class="tbl-wrap">
 <table id="puTable">
 <thead><tr>
@@ -1025,9 +1043,16 @@ function renderPowerUtil(){
   list.forEach(function(x){ ft[x.floor]=(ft[x.floor]||0)+(x.totalPower||0); });
   var total=0; list.forEach(function(x){ total+=x.totalPower||0; });
   if(tot.length) total=tot[0].totalPower||total;
-  var stats='<div class="stat a"><span class="num">'+fmt(total)+'</span>Total Power (KW)</div>';
-  floors.forEach(function(f,i){ stats+='<div class="stat '+(['b','c','d'][i]||'b')+'"><span class="num">'+fmt(ft[f])+'</span>'+esc(FL[f]||f)+' (KW)</div>'; });
+  var stats='<div class="stat a"><span class="num">700 kW</span>Connected Load<span class="sub">Consumable Load = 400 kWh &middot; Balanced across 3 production floors</span></div>'+
+    '<div class="stat b"><span class="num">150+</span>Installed Units<span class="sub">207 powered equipment line items</span></div>'+
+    '<div class="stat c"><span class="num">576 kW</span>Ground Floor Core<span class="sub">Molding &amp; tooling power house</span></div>';
   document.getElementById('puStats').innerHTML=stats;
+  var cons=[['Injection Molding 250 Ton',300],['Injection Molding 360 Ton',75],['3-Axis Robot (\u00D735)',70],['Pump (\u00D713)',65],['Cooling & Chiller',8],['Crusher / Compressor',30]];
+  var cb=document.getElementById('puConsumers');
+  if(cb){ cb.innerHTML=cons.map(function(r){ return '<tr><td style="text-align:left">'+esc(r[0])+'</td><td class="num">'+fmt(r[1])+' kW</td></tr>'; }).join(''); }
+  var flr=[['GF \u2014 Ground Floor',576,106,82],['2nd F \u2014 2nd Floor',41,46,6],['3rd F \u2014 3rd Floor',84,55,12]];
+  var fb=document.getElementById('puFloors');
+  if(fb){ fb.innerHTML=flr.map(function(r){ return '<tr><td style="text-align:left">'+esc(r[0])+'</td><td class="num">'+r[1]+' kW</td><td class="num">'+r[2]+' units</td><td class="num">'+r[3]+'%</td></tr>'; }).join(''); }
   var tb=document.getElementById('puBody'); tb.innerHTML='';
   var shown={};
   list.forEach(function(x){
