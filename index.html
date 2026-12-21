@@ -39,7 +39,7 @@ body{background:linear-gradient(180deg,#F0FDF4 0%,#FFFFFF 50%,#F0FDF4 100%);min-
 
 .home-inner{max-width:1160px;margin:0 auto}
 .quote-top{margin:24px auto 0;text-align:center;color:var(--muted);font-size:14.5px;line-height:1.7;font-style:italic;padding:0 16px;letter-spacing:.01em}
-.home-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px auto 0;max-width:1160px}
+.home-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px auto 0;max-width:880px}
 .homecard{position:relative;overflow:hidden;border-radius:14px;border:none;padding:14px 12px;color:#fff;cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s cubic-bezier(.2,.7,.3,1);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 -1px 0 rgba(255,255,255,.12) inset,0 -5px 0 rgba(0,0,0,.22) inset,0 3px 6px rgba(13,40,58,.16),0 14px 26px -6px rgba(0,77,64,.35),0 26px 48px -12px rgba(0,77,64,.5);min-height:126px;display:flex;flex-direction:column;justify-content:center}
 .homecard:hover{transform:perspective(800px) translateY(-9px) scale(1.03) rotateX(3deg);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 -1px 0 rgba(255,255,255,.14) inset,0 -5px 0 rgba(0,0,0,.26) inset,0 8px 16px rgba(13,40,58,.18),0 22px 36px -8px rgba(0,77,64,.4),0 40px 72px -16px rgba(0,77,64,.66)}
 .homecard:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.08) 40%,transparent 62%);pointer-events:none}
@@ -294,6 +294,12 @@ tr.total td{background:#e9f2f3;font-weight:800;color:var(--teal);border-top:2px 
 <div class="hc-icon">&#128101;</div>
 <div class="hc-title">Manpower Planning</div>
 <div class="hc-sub" id="homePowerSub">Workforce &amp; headcount plan</div>
+<div class="hc-go">Open &rarr;</div>
+</div>
+<div class="homecard hc-f" id="goFinance">
+<div class="hc-icon">&#128176;</div>
+<div class="hc-title">Financial Impact</div>
+<div class="hc-sub">Income statement, break-even &amp; ROI</div>
 <div class="hc-go">Open &rarr;</div>
 </div>
 </div>
@@ -556,6 +562,34 @@ tr.total td{background:#e9f2f3;font-weight:800;color:var(--teal);border-top:2px 
 <div id="viewSupplier" style="display:none">
 <button class="back-btn" id="backSupplier">&#8592; Back</button>
 <div id="supplierCards"></div>
+</div>
+
+<div id="viewFinance" style="display:none">
+<button class="back-btn" id="backFinance">&#8592; Back</button>
+<div class="stats" id="finStats"></div>
+<div class="card">
+<div class="card-title">Financial Impact (Income Statement)</div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Line Item</th><th>Code</th><th>Amount</th><th>%</th><th>Notes</th></tr></thead>
+<tbody id="finIS"></tbody>
+</table>
+</div>
+</div>
+<div class="card">
+<div class="card-title">Revenue-to-Profit Progression</div>
+<div id="finProg"></div>
+</div>
+<div class="card">
+<div class="card-title">Break-even &amp; Return</div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Metric</th><th>Value</th><th>Basis</th></tr></thead>
+<tbody id="finKpi"></tbody>
+</table>
+</div>
+<div style="font-size:12px;margin-top:8px;opacity:.9">* Investment of 356,000 excludes Land &amp; Building cost.</div>
+</div>
 </div>
 
 </div>
@@ -905,6 +939,7 @@ function syncHash(){
     else if(capFlow!=='') h+='/'+encodeURIComponent(capFlow);
   }
   else if(currentView==='supplier') h='supplier';
+  else if(currentView==='finance') h='finance';
   try{ history.replaceState(null,'', h?('#'+h):location.pathname+location.search); }catch(e){}
 }
 function machineRows(){
@@ -1032,6 +1067,45 @@ function renderPower(){
   document.getElementById('pNo').style.display=shown.length?'none':'block';
 }
 
+function renderFinance(){
+  document.getElementById('finStats').innerHTML=
+    '<div class="stat a"><span class="num">197,500</span>Net Top Line (NTL)</div>'+
+    '<div class="stat b"><span class="num">41,543</span>Net Bottom Line (NBL)</div>'+
+    '<div class="stat c"><span class="num">4.17</span>Return on Investment</div>'+
+    '<div class="stat d"><span class="num">36%</span>Net Contribution Margin</div>';
+  var rows=[
+    ['Gross TOP Line','GTL','250,000','\u2014','',0],
+    ['Discount','Less','52,500','21%','',0],
+    ['Net TOP Line','NTL','197,500','100%','',1],
+    ['Material cost','MC','118,500','60%','',0],
+    ['Labor cost','LC','5,925','3%','',0],
+    ['Power cost','PC','1,975','1%','',0],
+    ['Contribution Margin','CM','71,100','36%','',1],
+    ['Factory Overhead','FOH','2,133','3%','',0],
+    ['Depreciation','DEP','7,110','10%','Excl. Land & Building',0],
+    ['Gross Bottom Line','GBL','61,857','31%','',1],
+    ['Sales Expense','SE','6,186','10%','Avg 13.8k / 450 SF',0],
+    ['Marketing Expense','ME','6,186','10%','High init. brand cost',0],
+    ['Distribution Expense','DE','1,856','3%','',0],
+    ['Administrative Expense','AE','2,474','4%','',0],
+    ['Original Bill of Lading','OBL','45,156','23%','',0],
+    ['Financial Expense','FE','3,612','8%','',0],
+    ['Net Bottom Line','NBL','41,543','21%','Final net profit',1]
+  ];
+  document.getElementById('finIS').innerHTML=rows.map(function(r){
+    return '<tr'+(r[5]?' class="total"':'')+'><td style="text-align:left">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td class="num">'+esc(r[2])+'</td><td class="num">'+esc(r[3])+'</td><td style="text-align:left">'+esc(r[4])+'</td></tr>';
+  }).join('');
+  var prog=[['Gross Top Line',250000,'#0F766E'],['Net Top Line (NTL)',197500,'#0D9488'],['Contribution Margin (36%)',71100,'#14B8A6'],['Gross Bottom Line (31%)',61857,'#F59E0B'],['Net Bottom Line (NBL)',41543,'#DC2626']];
+  var max=250000;
+  document.getElementById('finProg').innerHTML=prog.map(function(p){
+    var w=Math.max(2,Math.round(p[1]/max*100));
+    return '<div style="display:flex;align-items:center;gap:10px;margin:8px 0"><div style="width:200px;font-size:12.5px;font-weight:700">'+esc(p[0])+'</div><div style="flex:1;background:rgba(255,255,255,.25);border-radius:8px;height:20px;overflow:hidden"><div style="width:'+w+'%;height:100%;background:'+p[2]+';border-radius:8px"></div></div><div style="width:70px;text-align:right;font-size:12.5px;font-weight:800">'+fmt(p[1])+'</div></div>';
+  }).join('');
+  var kpi=[['Net Contribution Margin','36%','71,100 of NTL'],['Break Even Point','72,068','36.5% of NTL'],['Fixed / Operating Cost','25,944','Depreciation: 7,110'],['Return on Investment','4.17','Capital: 356,000*']];
+  document.getElementById('finKpi').innerHTML=kpi.map(function(k){
+    return '<tr><td style="text-align:left">'+esc(k[0])+'</td><td class="num">'+esc(k[1])+'</td><td style="text-align:left">'+esc(k[2])+'</td></tr>';
+  }).join('');
+}
 function renderPowerUtil(){
   var FL={'GF':'Ground Floor','2nd F':'2nd Floor','3rd F':'3rd Floor'};
   var list=PC.filter(function(x){ return !x.isTotal; });
@@ -1405,6 +1479,7 @@ function show(view){
   document.getElementById('viewMarket').style.display = view==='market'?'block':'none';
   document.getElementById('viewCapacity').style.display = view==='capacity'?'block':'none';
   document.getElementById('viewSupplier').style.display = view==='supplier'?'block':'none';
+  document.getElementById('viewFinance').style.display = view==='finance'?'block':'none';
   var isHome = view==='home';
   document.getElementById('hdrSub').style.display = isHome?'block':'none';
   window.scrollTo(0,0);
@@ -1421,6 +1496,7 @@ function restoreView(){
   else if(h==='market'){ show('market'); }
   else if(h==='capacity' || h.indexOf('capacity/')===0){ show('capacity'); restoreCapacityHash(rawHash); syncHash(); }
   else if(h==='supplier'){ show('supplier'); }
+  else if(h==='finance'){ show('finance'); renderFinance(); }
   else if(h==='machine/sections-investment'){ openInvSummary(); }
   else if(h.indexOf('machine/')===0){
     machineInvOpen=false;
@@ -1464,6 +1540,7 @@ document.getElementById('goMachine').addEventListener('click',function(){ machin
 document.getElementById('goLand').addEventListener('click',function(){ show('land'); renderLand(); });
 document.getElementById('goPower').addEventListener('click',function(){ show('power'); renderPower(); });
 document.getElementById('goPUtil').addEventListener('click',function(){ show('putil'); renderPowerUtil(); });
+document.getElementById('goFinance').addEventListener('click',function(){ show('finance'); renderFinance(); });
 document.getElementById('goProdCap').addEventListener('click',function(){ show('prodcap'); });
 document.getElementById('backMachine').addEventListener('click',function(){ show('home'); });
 document.getElementById('backInv').addEventListener('click',function(){
@@ -1490,6 +1567,7 @@ document.getElementById('backCapTab').addEventListener('click',function(){ if(ca
 document.getElementById('backCapCost').addEventListener('click',function(){ showCostDetail(false); });
 document.getElementById('backCapCostTab').addEventListener('click',function(){ if(capFlow==='category' || COST_CSV[capCostCat]){ capCostCat=''; capCostGroup=''; showCapTab(true); } else { showCostTab(false); } });
 document.getElementById('backSupplier').addEventListener('click',function(){ show('prodcap'); });
+document.getElementById('backFinance').addEventListener('click',function(){ show('home'); });
 
 var lastSig='';
 function refreshFilters(){
@@ -1518,13 +1596,13 @@ function loadData(first){
     lastSig=sig;
     M=res[0]; L=res[1]||[]; P=res[2]||[]; PC=res[3]||[]; MK=res[4]||{marketSize:[],led:[],sw:[]}; PCAP=res[5]||[]; RAW=res[6]||[];
     rebuildSections(); refreshFilters();
-    renderHome(); renderSecCards(); renderStats(); renderMachines(); renderLand(); renderPower(); renderPowerUtil(); renderMarket(); renderProdCapacity(); renderRawSupplier();
+    renderHome(); renderSecCards(); renderStats(); renderMachines(); renderLand(); renderPower(); renderPowerUtil(); renderMarket(); renderProdCapacity(); renderRawSupplier(); renderFinance();
     restoreView();
   }).catch(function(){
     if(M.length) return;
     M=window.MACHINE_DATA||[]; L=window.LAND_DATA||[]; P=window.POWER_DATA||[]; PC=window.POWER_CONSUMPTION_DATA||[]; MK=window.MARKET_DATA||{marketSize:[],led:[],sw:[]}; PCAP=window.PROD_CAPACITY_DATA||[]; RAW=window.RAW_SUPPLIER_DATA||[];
     rebuildSections(); refreshFilters();
-    renderHome(); renderSecCards(); renderStats(); renderMachines(); renderLand(); renderPower(); renderPowerUtil(); renderMarket(); renderProdCapacity(); renderRawSupplier();
+    renderHome(); renderSecCards(); renderStats(); renderMachines(); renderLand(); renderPower(); renderPowerUtil(); renderMarket(); renderProdCapacity(); renderRawSupplier(); renderFinance();
     restoreView();
   });
 }
@@ -1549,7 +1627,7 @@ function restoreCapacityHash(hashStr){
 }
 function primeView(){
   var h=location.hash.replace(/^#/,'');
-  var top = (h==='machine'||h.indexOf('machine/')===0) ? 'machine' : (h==='land' ? 'land' : (h==='power' ? 'power' : (h==='putil' ? 'putil' : (h==='prodcap' ? 'prodcap' : (h==='market' ? 'market' : ((h==='capacity'||h.indexOf('capacity/')===0) ? 'capacity' : (h==='supplier' ? 'supplier' : 'home')))))));
+  var top = (h==='machine'||h.indexOf('machine/')===0) ? 'machine' : (h==='land' ? 'land' : (h==='power' ? 'power' : (h==='putil' ? 'putil' : (h==='prodcap' ? 'prodcap' : (h==='market' ? 'market' : ((h==='capacity'||h.indexOf('capacity/')===0) ? 'capacity' : (h==='supplier' ? 'supplier' : (h==='finance' ? 'finance' : 'home'))))))));
   document.getElementById('viewHome').style.display = top==='home'?'block':'none';
   document.getElementById('viewMachine').style.display = top==='machine'?'block':'none';
   document.getElementById('viewLand').style.display = top==='land'?'block':'none';
@@ -1559,6 +1637,7 @@ function primeView(){
   document.getElementById('viewMarket').style.display = top==='market'?'block':'none';
   document.getElementById('viewCapacity').style.display = top==='capacity'?'block':'none';
   document.getElementById('viewSupplier').style.display = top==='supplier'?'block':'none';
+  document.getElementById('viewFinance').style.display = top==='finance'?'block':'none';
   document.getElementById('hdrSub').style.display = top==='home'?'block':'none';
   if(top==='machine'){
     document.getElementById('mSections').style.display='block';
