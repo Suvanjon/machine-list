@@ -1826,7 +1826,14 @@ window.addEventListener('unload', visitorLogOut);
 </div>
 <script>
 (function(){
-  showGate('Enter your Gmail to continue.');
+  var saved='';
+  try{ saved=sessionStorage.getItem('visitorEmail')||''; }catch(e){}
+  if(saved){
+    // Already verified in this tab/session (e.g. page refresh) - keep access without asking again
+    grantAccess(saved);
+  } else {
+    showGate('Enter your Gmail to continue.');
+  }
 })();
 </script>
 </body>
